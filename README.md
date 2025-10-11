@@ -12,6 +12,8 @@ npm install remove-accents
 
 An easy to use solution for converting all accented characters to their corresponding non-accented ASCII characters.
 
+Supports Greek too.
+
 ## Syntax
 
 ``` js
