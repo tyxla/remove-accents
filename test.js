@@ -10,6 +10,31 @@ test("remove accents from string", function () {
 	expect(output).toBe(expected);
 });
 
+test("remove accents from every letter that Unicode builds on a Latin one", function () {
+	var missing = [];
+
+	// Latin-1 Supplement, Latin Extended-A and B, Latin Extended Additional
+	[[0x00c0, 0x024f], [0x1e00, 0x1eff]].forEach(function (range) {
+		for (var code = range[0]; code <= range[1]; code++) {
+			var letter = String.fromCharCode(code);
+			var base = letter.normalize("NFD").charAt(0);
+
+			if (base !== letter && /[a-z]/i.test(base) && removeAccents(letter) !== base) {
+				missing.push(letter);
+			}
+		}
+	});
+
+	expect(missing).toEqual([]);
+});
+
+test("remove accents from words", function () {
+	expect(removeAccents("Nguyễn Thị Mỹ Thủy")).toBe("Nguyen Thi My Thuy");
+	expect(removeAccents("Kỷ, Kỵ, Mỵ")).toBe("Ky, Ky, My");
+	expect(removeAccents("Muḥammad, Ṭāhā, Ṛgveda")).toBe("Muhammad, Taha, Rgveda");
+	expect(removeAccents("Ǣ ǣ")).toBe("AE ae");
+});
+
 test("remove cyrillic accents from string", function () {
 	var input = "ЁёЙй";
 	var output = removeAccents(input);
